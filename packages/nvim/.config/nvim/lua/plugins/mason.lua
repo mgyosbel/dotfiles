@@ -49,7 +49,8 @@ return {
             vim.notify(("[mason] unknown package: %s"):format(tool), vim.log.levels.WARN)
           else
             local p = mr.get_package(tool)
-            if not p:is_installed() then
+            -- mason-lspconfig may already be installing the same server.
+            if not p:is_installed() and not p:is_installing() then
               p:install()
             end
           end
