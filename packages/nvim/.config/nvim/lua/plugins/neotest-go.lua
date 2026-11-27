@@ -22,7 +22,37 @@ local function linter_command(cwd)
 end
 
 return {
-  { "fredrikaverpil/neotest-golang" },
+  {
+    "nvim-neotest/neotest",
+    dependencies = { "fredrikaverpil/neotest-golang", "nvim-neotest/neotest-python" },
+    opts = {
+      adapters = {
+        ["neotest-golang"] = {},
+        ["neotest-python"] = {
+          runner = "pytest",
+          -- Use the venv activated by venv-selector, falling back to the project's .venv.
+          python = function()
+            local venv = vim.env.VIRTUAL_ENV
+            if venv and vim.fn.executable(venv .. "/bin/python") == 1 then
+              return venv .. "/bin/python"
+            end
+            local local_venv = vim.fn.getcwd() .. "/.venv/bin/python"
+            return vim.fn.executable(local_venv) == 1 and local_venv or "python3"
+          end,
+        },
+      },
+    },
+    keys = {
+      {
+        "<leader>tp",
+        function()
+          require("neotest").run.run()
+        end,
+        desc = "Run Nearest pytest",
+        ft = "python",
+      },
+    },
+  },
   {
     "neovim/nvim-lspconfig",
     opts = {

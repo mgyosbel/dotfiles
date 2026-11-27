@@ -41,4 +41,21 @@ return {
       },
     },
   },
+  {
+    "mfussenegger/nvim-dap",
+    optional = true,
+    opts = function()
+      local dap = require("dap")
+      dap.configurations.python = dap.configurations.python or {}
+      table.insert(dap.configurations.python, {
+        type = "python",
+        request = "launch",
+        name = "pytest: current file",
+        module = "pytest",
+        args = { "${file}", "-q" },
+        console = "integratedTerminal",
+        justMyCode = false,
+      })
+    end,
+  },
 }
