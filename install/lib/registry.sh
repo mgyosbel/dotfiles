@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bash 3.2-compatible dependency graph and dispatcher.
 ALL_DEPS=(curl git zsh stow neovim tmux tpm fzf bat starship go rust kubectl kubecolor nvm
-          oh-my-zsh zsh-syntax-highlighting zsh-completions zsh-autosuggestions ghostty)
+          oh-my-zsh zsh-syntax-highlighting zsh-completions zsh-autosuggestions ghostty kitty)
 ORDERED=()
 VISITING=()
 RESOLVED=()
