@@ -42,6 +42,25 @@ removing them; they did not exist in the original backup. Empty Stow-created
 directories can remain. Never restore the entire home or delete shared `.config`
 or `.local` directories as a shortcut.
 
+
+## Activation record — Linux workstation
+
+Activated the linux-desktop profile on 2026-11-27.
+
+- Repository: `~/dotfiles`; backup: `~/dotfiles-backup-20261127` (owner-only).
+  It holds the previous `.zshrc`, `.zprofile`, `.tmux.conf`, `starship.toml`,
+  `tmux-*` helpers, the whole previous `~/.config/nvim` (including leftovers such
+  as the nested `nvim/` copy, `init.lua.bkp` and `.env`), and the old
+  `~/.config/kitty` symlink, which pointed to
+  `~/dev/typecraft/dotfiles/kitty/.config/kitty`.
+- Kitty settings were imported from that checkout into `packages/kitty`.
+- Created `~/.zshrc.local` (GOPRIVATE), `~/.config/zsh/local.zsh` (Grafana
+  aliases) and `~/.config/nvim/local.lua` (enterprise Copilot/proxy settings).
+- Applied `./stow.sh --apply --profile linux-desktop`.
+
+Rollback: `./stow.sh --apply --delete --profile linux-desktop`, then copy the
+backup contents back into `$HOME` and recreate the kitty symlink.
+
 ## Baseline and scope
 
 Use the live macOS configuration as the baseline, consulting both `~/env` and the

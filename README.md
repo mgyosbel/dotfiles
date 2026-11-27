@@ -27,7 +27,8 @@ dotfiles/
 ├── stow.sh                    # preview-first symlink manager
 ├── profiles/
 │   ├── common                 # zsh, starship, nvim, tmux
-│   └── desktop                # zsh, starship, nvim, tmux, ghostty
+│   ├── desktop                # zsh, starship, nvim, tmux, ghostty (macOS)
+│   └── linux-desktop          # zsh, starship, nvim, tmux, kitty
 ├── packages/
 │   ├── zsh/                   # .zshrc, .zprofile, .config/zsh/*.zsh
 │   ├── starship/.config/starship.toml
@@ -35,7 +36,8 @@ dotfiles/
 │   ├── tmux/
 │   │   ├── .tmux.conf
 │   │   └── .local/bin/
-│   └── ghostty/.config/ghostty/config
+│   ├── ghostty/.config/ghostty/config
+│   └── kitty/.config/kitty/   # kitty.conf, current-theme.conf, launch.conf
 ├── docs/
 │   ├── migration.md
 │   ├── zsh-local.md
@@ -214,6 +216,23 @@ This Stow package still targets `~/.config/ghostty/config`; resolve any custom X
 path before activation. Native-path cleanup and GUI launch verification require
 their own approved activation steps.
 
+## Kitty
+
+The linux-desktop profile deploys `~/.config/kitty/` instead of Ghostty. It uses
+the Catppuccin Mocha theme (`current-theme.conf`), JetBrainsMono Nerd Font at
+size 16, transparency, and a startup session (`launch.conf`) that runs tmux.
+
+Deploy it with:
+
+```bash
+./stow.sh --profile linux-desktop
+./stow.sh --apply --profile linux-desktop
+```
+
+`./install.sh kitty` installs kitty with apt on Debian/Ubuntu. The module is
+Linux-only, so on macOS it is reported as unsupported and skipped; the macOS
+desktop profile and Ghostty installation are unchanged.
+
 ## Dependency bootstrap
 
 The entry points are:
@@ -314,7 +333,7 @@ by editor plugins or personal aliases. Before application smoke tests, review:
 | GitHub integration | gh with authentication for Octo |
 | tmux file manager/AI windows | yazi and opencode |
 | Optional shell integrations | dotnet, nats, kubie, rbenv, Bun, gcloud, figlet/lolcat |
-| Linux clipboard/terminal | wl-copy or xclip for the display environment; Ghostty if using the desktop profile |
+| Linux clipboard/terminal | wl-copy or xclip for the display environment; Ghostty if using the desktop profile; kitty for the linux-desktop profile |
 
 Mason/plugin downloads and interactive credentials are not performed by Stow.
 Actual Debian/Ubuntu installation and application smoke tests still need validation.
