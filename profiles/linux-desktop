@@ -4,3 +4,6 @@ nvim
 tmux
 kitty
 hypr
+waybar
+wofi
+wlogout

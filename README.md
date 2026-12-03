@@ -28,7 +28,7 @@ dotfiles/
 ├── profiles/
 │   ├── common                 # zsh, starship, nvim, tmux
 │   ├── desktop                # zsh, starship, nvim, tmux, ghostty (macOS)
-│   └── linux-desktop          # zsh, starship, nvim, tmux, kitty
+│   └── linux-desktop          # + kitty, hypr, waybar, wofi, wlogout
 ├── packages/
 │   ├── zsh/                   # .zshrc, .zprofile, .config/zsh/*.zsh
 │   ├── starship/.config/starship.toml
@@ -37,7 +37,11 @@ dotfiles/
 │   │   ├── .tmux.conf
 │   │   └── .local/bin/
 │   ├── ghostty/.config/ghostty/config
-│   └── kitty/.config/kitty/   # kitty.conf, current-theme.conf, launch.conf
+│   ├── kitty/.config/kitty/   # kitty.conf, current-theme.conf, launch.conf
+│   ├── hypr/.config/hypr/     # Hyprland, hyprlock, hyprpaper, hypridle, mocha.conf
+│   ├── waybar/.config/waybar/ # config.jsonc, style.css, mocha.css
+│   ├── wofi/.config/wofi/     # style.css
+│   └── wlogout/.config/wlogout/ # power menu layout and style
 ├── docs/
 │   ├── migration.md
 │   ├── zsh-local.md
@@ -232,6 +236,26 @@ Deploy it with:
 `./install.sh kitty` installs kitty with apt on Debian/Ubuntu. The module is
 Linux-only, so on macOS it is reported as unsupported and skipped; the macOS
 desktop profile and Ghostty installation are unchanged.
+
+## Hyprland bar and power menu
+
+The linux-desktop profile also deploys Hyprland, Waybar, wofi and wlogout
+(Catppuccin Mocha). Waybar modules are clickable:
+
+| Module    | Click                  | Other                                      |
+|-----------|------------------------|--------------------------------------------|
+| Network   | `nm-connection-editor` |                                            |
+| Audio     | `pavucontrol`          | right-click mutes, scroll changes volume   |
+| Bluetooth | `blueman-manager`      |                                            |
+| `⏻`       | wlogout power menu     |                                            |
+
+The power menu (also `SUPER+Escape`) offers Lock (`hyprlock`), Logout, Suspend,
+Reboot and Shutdown. The lock screen background is `~/.config/hypr/lock.jpg`;
+the avatar is `~/.face`, which is intentionally not tracked.
+
+Runtime dependencies: `waybar`, `wofi`, `wlogout`, `hyprlock`, `hyprpaper`,
+`hypridle`, `pavucontrol`, `wireplumber` (`wpctl`), `network-manager-gnome`,
+`blueman`.
 
 ## Dependency bootstrap
 

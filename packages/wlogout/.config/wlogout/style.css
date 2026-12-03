@@ -1,0 +1,38 @@
+/* Catppuccin Mocha */
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "JetBrainsMono NFM";
+    font-weight: bold;
+}
+
+window {
+    background-color: rgba(17, 17, 27, 0.85);
+}
+
+button {
+    color: #cdd6f4;
+    font-size: 18px;
+    background-color: #1e1e2e;
+    border: 2px solid #313244;
+    border-radius: 12px;
+    margin: 12px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+}
+
+button:focus,
+button:active,
+button:hover {
+    color: #cba6f7;
+    background-color: #313244;
+    border-color: #cba6f7;
+    outline-style: none;
+}
+
+#lock { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#suspend { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#reboot { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
+#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
