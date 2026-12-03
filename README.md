@@ -358,6 +358,7 @@ by editor plugins or personal aliases. Before application smoke tests, review:
 | Treesitter/native plugins | C compiler and tree-sitter-cli as required by the locked plugins |
 | JavaScript/TypeScript and JS debugging | Node/npm through NVM; `ts-node` for the configured adapter |
 | Go testing/linting | Go and golangci-lint; Mason-managed tools as configured |
+| Kotlin development | Kotlin language server and Tree-sitter parser through the Neovim config |
 | Terraform/HCL | terraform, packer; Mason-managed tflint/servers |
 | Arduino/ESP32 | arduino-cli, board cores and serial access; see the embedded guide |
 | GitHub integration | gh with authentication for Octo |
