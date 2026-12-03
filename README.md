@@ -249,7 +249,7 @@ The linux-desktop profile also deploys Hyprland, Waybar, wofi and wlogout
 | Bluetooth | `blueman-manager`      |                                            |
 | `⏻`       | wlogout power menu     |                                            |
 
-The power menu (also `SUPER+Escape`) offers Lock (`hyprlock`), Logout, Suspend,
+The power menu (also `SUPER+Escape` or `SUPER+M`) offers Lock (`hyprlock`), Logout, Suspend,
 Reboot and Shutdown. The lock screen background is `~/.config/hypr/lock.jpg`;
 the avatar is `~/.face`, which is intentionally not tracked.
 
