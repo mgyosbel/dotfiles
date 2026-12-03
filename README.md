@@ -319,7 +319,13 @@ downloads, not automatic upgrades or downgrades of installed tools.
 - **Neovim >= 0.11.2 with LuaJIT**, matching both installed LazyVim's startup check
   and [upstream requirements](https://www.lazyvim.org/). The installer checks
   `nvim --version` without loading configuration. Prerelease version strings are
-  not accepted as stable releases by this check.
+  not accepted as stable releases by this check. macOS continues to use Homebrew;
+  Linux installs the checksum-pinned upstream 0.12.6 tarball under `~/.local/opt`
+  and links it from `~/.local/bin`, avoiding Debian/Ubuntu packages that are below
+  the configured minimum. To select another stable release, set both
+  `NVIM_VERSION=x.y.z` and its lowercase-hex `NVIM_SHA256` checksum.
+  Run `bash tests/neovim-install.sh` to exercise the Linux fallback and macOS
+  Homebrew routing with a local fixture archive.
 - **tmux >= 3.3**, required by `allow-passthrough` (introduced in the 3.3 release
   notes); popup support is also available at this floor. Stable letter suffixes
   such as `3.3a` are accepted.
@@ -327,10 +333,10 @@ downloads, not automatic upgrades or downgrades of installed tools.
   advertised capabilities. `fzf --zsh` needs 0.48.0+, but older installations can
   use the existing `~/.fzf.zsh` or Debian completion-file fallback.
 
-If apt/Homebrew leaves an incompatible executable on PATH, the module reports
-failure with the required version/capabilities. It does not silently add another
-package source or compile a replacement. Install a suitable release for that
-machine and ensure it precedes any older executable on PATH before retrying.
+If apt/Homebrew leaves an incompatible tmux or fzf executable on PATH, the module
+reports failure with the required version/capabilities. It does not silently add
+another package source or compile a replacement. Install a suitable release for
+that machine and ensure it precedes any older executable on PATH before retrying.
 
 NVM requires a nonempty `nvm.sh`, supports `NVM_DIR`, and retains the existing
 v0.39.7 installer pin using script mode and `PROFILE=/dev/null`. It installs the
