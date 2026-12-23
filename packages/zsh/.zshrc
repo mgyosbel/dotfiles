@@ -11,3 +11,7 @@ source "$ZSH_CONFIG_DIR/common.zsh"
 source "$ZSH_CONFIG_DIR/completions.zsh"
 [[ -r "$HOME/.config/zsh/local.zsh" ]] && source "$HOME/.config/zsh/local.zsh"
 return 0
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/mgyosbel/.local/bin:$PATH"

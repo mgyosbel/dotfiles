@@ -2,6 +2,7 @@
 _load_cached nats nats --completion-script-zsh || true
 _load_cached kubectl kubectl completion zsh || true
 _load_cached kubie kubie generate-completion || true
+_load_cached pnpm pnpm completion zsh || true
 if (( $+commands[kubecolor] )); then
   alias kubectl=kubecolor
   alias k=kubecolor

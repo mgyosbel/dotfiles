@@ -26,3 +26,7 @@ if [[ -o interactive && -t 1 && "${TERM:-dumb}" != dumb ]]; then
   }
 fi
 return 0
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/mgyosbel/.local/bin:$PATH"
